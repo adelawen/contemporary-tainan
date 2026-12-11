@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TAINAN // NOW — Contemporary Tainan Interactive Guide</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -252,13 +252,6 @@
       opacity: 0;
       pointer-events: none;
     }
-    @keyframes floatBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-    .splash-bounce {
-      animation: floatBounce 1.8s ease-in-out infinite;
-    }
     .nav-logo-white { display: none; }
     body.night-mode .nav-logo-black { display: none; }
     body.night-mode .nav-logo-white { display: block; }
@@ -270,70 +263,268 @@
       border-radius: 1.25rem;
       box-shadow: 0 20px 50px rgba(10, 14, 22, 0.45);
     }
+
+    /* Let the cover scroll independently while keeping its entry button visible. */
+    body.splash-open { overflow: hidden; }
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      background: #fff;
+      color: #1E201E;
+    }
+    .splash-scroll {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3rem) 1.25rem;
+    }
+    .splash-layout {
+      display: grid;
+      flex: 0 0 auto;
+      width: min(100%, 64rem);
+      margin: auto;
+      gap: clamp(1rem, 4vw, 3rem);
+      align-items: center;
+    }
+    .splash-copy, .splash-photos {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(.625rem, 2vh, 1.25rem);
+    }
+    #splash-color-logo {
+      display: block;
+      width: min(100%, 27rem);
+      height: auto;
+      max-height: clamp(5.5rem, 22vh, 12rem);
+      object-fit: contain;
+    }
+    .splash-description {
+      max-width: 46ch;
+      margin: 0;
+      color: #4A4F4A;
+      font-size: .9375rem;
+      line-height: 1.6;
+    }
+    .splash-reel {
+      width: min(100%, 23rem);
+      overflow: hidden;
+      border: 1px solid #D9D9D5;
+      border-radius: 1rem;
+      background: #14171D;
+      box-shadow: 0 10px 28px #0000001A;
+    }
+    #splash-creation-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+    .splash-reel-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      padding: .45rem .6rem;
+      color: white;
+      font: .6875rem/1.4 ui-monospace, monospace;
+      letter-spacing: .06em;
+    }
+    .splash-strips { display: flex; align-items: center; justify-content: center; padding: .5rem 0; }
+    .splash-strip { display: block; width: auto; height: clamp(6rem, 25vh, 13rem); }
+    .splash-entry {
+      display: flex;
+      justify-content: center;
+      padding: .65rem 1rem max(.65rem, env(safe-area-inset-bottom));
+      border-top: 1px solid #1E201E1F;
+      background: #FFFDF8;
+    }
+    #btn-enter-splash {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      min-height: 44px;
+      max-width: 100%;
+      padding: .625rem 1.5rem;
+      font-size: .9375rem;
+      font-weight: 700;
+    }
+    @media (min-width: 768px), (orientation: landscape) and (min-width: 560px) {
+      .splash-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .splash-copy { align-items: flex-start; text-align: left; }
+      .splash-strip { height: clamp(8rem, 46vh, 23rem); }
+    }
+
+    .site-header-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      padding-block: .5rem;
+    }
+    .site-controls { min-width: 0; max-width: 100%; }
+    .site-controls button { min-height: 2rem; }
+    #site-main, .modal-paper-card { overflow-wrap: anywhere; }
+    #site-main button, .modal-paper-card button { max-width: 100%; }
+    .landing-title { font-size: clamp(2.125rem, 11vw, 4.5rem); line-height: 1.04; }
+    #preset-characters-grid > button { width: 100%; min-width: 0; }
+    #creator-live-preview { width: min(8rem, 38%); flex-shrink: 0; }
+    #preview-summary, #input-ncku-video-url, #input-player-name, #input-custom-chat { min-width: 0; }
+    #route-stepper button, #interior-quick-stations > button { flex-shrink: 1; text-align: left; }
+    .route-step, #route-stepper button { min-width: 0; }
+    .map-pin-number { display: none; }
+    #map-pins-layer { z-index: 45; pointer-events: none; }
+    #map-pins-layer button { pointer-events: auto; }
+    #interior-stations { z-index: 35; }
+    #btn-street-photowall-compact { display: none; }
+    .street-story-panel { margin: .75rem; }
+    #street-info-hotspot { display: none; }
+    #interior-stage-floors { position: static; flex-wrap: wrap; overflow: visible; padding: .625rem; }
+    #interior-stage-floors > button { min-width: 2rem; min-height: 2rem; }
+    #street-self-chat, #interior-self-chat { max-width: min(8rem, 38vw); white-space: normal; }
+    .ncku-scene { position: relative; }
+    .ornament-list { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+    .ornament-list > button { pointer-events: auto; }
+    .ornament-card { width: 4.5rem; }
+    .ornament-caption { line-height: 1.25; }
+    #modal-live .modal-paper-card > :nth-child(2) { overflow-y: auto; }
+    :is(#modal-passport, #modal-photobooth, #modal-photowall, #modal-live) .modal-paper-card > :first-child {
+      flex-shrink: 0;
+      gap: .75rem;
+    }
+    :is(#modal-passport, #modal-photobooth, #modal-photowall, #modal-live) .modal-paper-card > :first-child button { flex-shrink: 0; }
+    :is(#modal-passport, #modal-photobooth, #modal-photowall, #modal-live) .modal-paper-card > :nth-child(2) { min-height: 0; }
+    #modal-photo-zoom { overflow-y: auto; }
+    #zoom-lightbox-img { max-width: 100%; max-height: min(75vh, calc(100dvh - 7rem)); }
+    #btn-close-photo-zoom { z-index: 1; }
+    #zoom-lightbox-caption { max-width: min(100%, 32rem); overflow-wrap: anywhere; }
+    #toast { width: max-content; max-width: calc(100% - 2rem); text-align: center; overflow-wrap: anywhere; }
+
+    @media (min-width: 480px) and (max-width: 1023px), (min-width: 1200px) {
+      #preset-characters-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      #street-story-popover { display: none; }
+    }
+    @media (max-width: 1023px) {
+      #site-header { position: relative; }
+      #site-main > section:not(#view-landing) > .grid { grid-template-columns: minmax(0, 1fr); }
+      #site-main > section:not(#view-landing) > .grid > div { grid-column: auto; min-width: 0; }
+      #view-interior > .grid > :last-child { max-height: none; overflow: visible; }
+      .map-pin .map-pin-label { display: none; }
+      .map-pin-number {
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 2px solid #1E201E;
+        border-radius: 50%;
+        background: #FFFDF8;
+        color: #1E201E;
+        font-size: .6875rem;
+        font-weight: 700;
+        box-shadow: 0 2px 5px #0005;
+      }
+      .map-pin-active .map-pin-number { background: #1E201E; color: #FFFDF8; border-color: #FFFDF8; }
+      #street-info-hotspot { display: flex; }
+      #street-door-btn > [data-i18n], #btn-street-photowall, #interior-booth-prop { display: none; }
+      #btn-street-photowall-compact { display: inline-flex; }
+      .ornament-list {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+        gap: .625rem;
+        padding: .75rem;
+      }
+      .ornament-list > button { position: static; animation: none; transform: none; min-width: 0; }
+      .ornament-list > button > :first-child { display: none; }
+      .ornament-card { width: 100%; height: 100%; }
+      .ornament-card > :first-child { height: 3rem; }
+    }
+    @media (max-width: 479px) {
+      .creator-proportions { grid-template-columns: minmax(0, 1fr); }
+      #view-interior > :first-child > div, #view-street > :first-child > div, #view-ncku > :first-child > div {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      #interior-title, #street-title { max-width: 100%; }
+      #view-interior > :first-child > :first-child > :last-child { flex-basis: 100%; margin-left: 0; }
+      #street-story-text, #mvc-summary, #ex-desc, #ncku-insp-desc { font-size: .875rem; line-height: 1.6; }
+      #btn-start-journey, #btn-street-enter-main { min-height: 44px; }
+      #btn-street-enter-main { flex-basis: 100%; justify-content: center; }
+      #pb-placeholder { padding: .625rem .625rem 2rem; }
+      #input-player-name, #input-custom-chat, #input-ncku-video-url, #input-coop-code { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #intro-splash { transition: none; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col splash-open">
 
   <!-- ==================== FULL-SCREEN PURE-WHITE EDITORIAL INTRO SPLASH ==================== -->
-  <div id="intro-splash" class="fixed inset-0 z-[100] bg-white text-[#1E201E] flex flex-col items-center justify-center px-5 py-6 sm:px-10 select-none cursor-pointer overflow-hidden">
-    <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-      <!-- Left (7 cols): Pure White Gallery Space + Color Logo + Editorial Typography + Enter CTA -->
-      <div class="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left gap-4 sm:gap-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F3] border border-[#1E201E]/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.24em] text-[#4A4F4A] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D96B43]"></span>
-          <span>RETRO SOUL × CONTEMPORARY TAINAN</span>
-        </div>
-
-        <img id="splash-color-logo" src="" alt="Colours of Tainan" class="w-full max-w-[290px] sm:max-w-[460px] h-auto transition-transform duration-700 hover:scale-[1.015]" />
-
-        <p class="text-xs sm:text-sm text-[#555A55] max-w-md leading-relaxed">
-          Rediscover Tainan in colour—start at the National Museum of Modern Art, stroll through 1932 Hayashi Department Store, Tainan Art Museum, and You’ai Market’s maker hub, collect your 4-layer watercolor postcard, and snap 4-cut strips with friends.
-        </p>
-
-        <!-- Auto-playing Looping Creation & Discussion Short Reel -->
-        <div class="w-full max-w-[340px] sm:max-w-[400px] rounded-2xl overflow-hidden border border-[#1E201E]/15 shadow-[0_10px_28px_rgba(0,0,0,0.10)] bg-[#14171D] relative group" onclick="event.stopPropagation()">
-          <video id="splash-creation-video" src="" autoplay muted loop playsinline class="w-full aspect-[16/9] object-cover block"></video>
-          <div class="absolute top-2 left-2.5 px-2 py-0.5 rounded-full bg-black/55 text-white text-[9px] font-mono tracking-wider backdrop-blur-xs flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F87171] animate-pulse"></span>
-            <span>BEHIND THE SCENES · CREATION REEL</span>
+  <div id="intro-splash" role="dialog" aria-modal="true" aria-label="Colours of Tainan" lang="en">
+    <div class="splash-scroll" tabindex="0">
+      <div class="splash-layout">
+        <!-- Left (7 cols): Pure White Gallery Space + Color Logo + Editorial Typography + Enter CTA -->
+        <div class="splash-copy">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F3] border border-[#1E201E]/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.24em] text-[#4A4F4A] font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D96B43]"></span>
+            <span>RETRO SOUL × CONTEMPORARY TAINAN</span>
           </div>
+
+          <img id="splash-color-logo" src="./opt_logo_color.png" alt="Colours of Tainan" />
+
+          <p class="splash-description">
+            Rediscover Tainan in colour. Start at the National Museum of Modern Art, stroll through 1932 Hayashi Department Store, Tainan Art Museum, and You’ai Market’s maker hub, collect your 4-layer watercolor postcard, and snap 4-cut strips with friends.
+          </p>
+
+          <!-- Auto-playing Looping Creation & Discussion Short Reel -->
+          <div class="splash-reel">
+            <video id="splash-creation-video" src="./opt_vid_creation.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="splash-reel-label">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F87171] animate-pulse"></span>
+              <span>BEHIND THE SCENES · CREATION REEL</span>
+            </div>
+          </div>
+
         </div>
 
-        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
-          <button id="btn-enter-splash" class="sketch-btn-dark px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md">
-            <span>Explore Tainan</span>
-            <span class="splash-bounce inline-block">↓</span>
-          </button>
-          <span class="text-[11px] font-mono text-[#767B76] tracking-wider">
-            Scroll or tap to enter
-          </span>
+        <!-- Right (5 cols): Artfully Overlapped & Washi-Taped Real 4-Cut Photo Strips -->
+        <div class="splash-photos">
+          <div class="splash-strips">
+            <!-- Left Tilted Dark Film Strip (Hayashi) -->
+            <div class="relative -mr-5 sm:-mr-6 -rotate-6 hover:-rotate-3 transition-transform duration-500 z-10">
+              <div class="w-10 h-3.5 bg-[#E6EFE6]/85 border border-[#5E7F60]/25 -rotate-3 mx-auto -mb-2 relative z-20 shadow-xs"></div>
+              <img src="./opt_team_hayashi_4cut.jpg" alt="Hayashi 4-cut strip" class="splash-strip rounded-[4px] shadow-[0_14px_34px_rgba(0,0,0,0.22)] border border-[#1E201E]/15 bg-[#1E201E]" />
+            </div>
+            <!-- Right Tilted B&W Pastel Strip (MoMA) -->
+            <div class="relative -ml-2 mt-5 sm:mt-8 rotate-6 hover:rotate-3 transition-transform duration-500 z-20">
+              <div class="w-10 h-3.5 bg-[#F8E4C8]/90 border border-[#C87A32]/25 rotate-6 mx-auto -mb-2 relative z-20 shadow-xs"></div>
+              <img src="./opt_team_moma_4cut.jpg" alt="MoMA 4-cut strip" class="splash-strip rounded-[4px] shadow-[0_16px_38px_rgba(0,0,0,0.18)] border border-[#1E201E]/15 bg-white" />
+            </div>
+          </div>
+          <div class="mt-2 sm:mt-3 text-[10px] font-mono uppercase tracking-[0.2em] text-[#888C88]">
+            SHOT IN TAINAN · 4-CUT MEMORIES
+          </div>
         </div>
       </div>
-
-      <!-- Right (5 cols): Artfully Overlapped & Washi-Taped Real 4-Cut Photo Strips -->
-      <div class="md:col-span-5 flex flex-col items-center justify-center">
-        <div class="relative flex items-center justify-center h-[210px] sm:h-[340px] md:h-[410px] w-full max-w-[300px] sm:max-w-[360px]">
-          <!-- Left Tilted Dark Film Strip (Hayashi) -->
-          <div class="relative -mr-5 sm:-mr-6 -rotate-6 hover:-rotate-3 transition-transform duration-500 z-10">
-            <div class="w-10 h-3.5 bg-[#E6EFE6]/85 border border-[#5E7F60]/25 -rotate-3 mx-auto -mb-2 relative z-20 shadow-xs"></div>
-            <img id="splash-strip-hayashi" src="" alt="Hayashi 4-cut strip" class="h-[195px] sm:h-[310px] md:h-[370px] w-auto rounded-[4px] shadow-[0_14px_34px_rgba(0,0,0,0.22)] border border-[#1E201E]/15 bg-[#1E201E]" />
-          </div>
-          <!-- Right Tilted B&W Pastel Strip (MoMA) -->
-          <div class="relative -ml-2 mt-5 sm:mt-8 rotate-6 hover:rotate-3 transition-transform duration-500 z-20">
-            <div class="w-10 h-3.5 bg-[#F8E4C8]/90 border border-[#C87A32]/25 rotate-6 mx-auto -mb-2 relative z-20 shadow-xs"></div>
-            <img id="splash-strip-moma" src="" alt="MoMA 4-cut strip" class="h-[195px] sm:h-[310px] md:h-[370px] w-auto rounded-[4px] shadow-[0_16px_38px_rgba(0,0,0,0.18)] border border-[#1E201E]/15 bg-white" />
-          </div>
-        </div>
-        <div class="mt-2 sm:mt-3 text-[10px] font-mono uppercase tracking-[0.2em] text-[#888C88]">
-          SHOT IN TAINAN · 4-CUT MEMORIES
-        </div>
-      </div>
+    </div>
+    <div class="splash-entry">
+      <button id="btn-enter-splash" class="sketch-btn-dark" type="button">
+        <span>Explore Tainan</span>
+        <span aria-hidden="true">↓</span>
+      </button>
     </div>
   </div>
 
   <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F6F1E7]/90 border-b border-[#1E201E]/15 transition-colors">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-0 sm:min-h-[56px] flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+  <header id="site-header" inert class="sticky top-0 z-40 backdrop-blur-md bg-[#F6F1E7]/90 border-b border-[#1E201E]/15 transition-colors">
+    <div class="site-header-layout max-w-7xl mx-auto px-3 sm:px-6">
       <div class="flex items-center gap-2 min-w-0 shrink-0">
         <button id="btn-home-logo" class="flex items-center gap-2 text-left group" title="Colours of Tainan">
           <img id="nav-logo-black" src="" alt="Colours of Tainan" class="nav-logo-black h-7 sm:h-9 w-auto object-contain" />
@@ -342,7 +533,7 @@
         <span id="header-context-badge" class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#E6EFE6] text-[#2F4731] border border-[#5E7F60]/30 truncate"></span>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full py-0.5">
+      <div class="site-controls flex flex-wrap items-center gap-1.5 sm:gap-2">
         <!-- Quick Nav (after landing) -->
         <button id="btn-nav-avatar" class="hidden shrink-0 sketch-pill px-2.5 py-1 text-[11px] sm:text-xs font-medium items-center gap-1" title="Avatar Studio">
           <span data-i18n="nav_avatar">角色</span>
@@ -381,11 +572,11 @@
   </header>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+  <main id="site-main" inert class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- ==================== VIEW 1: LANDING & AVATAR STUDIO ==================== -->
     <section id="view-landing" class="block">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
 
         <!-- Left/Center Editorial Stage (7 cols) -->
         <div class="lg:col-span-7 flex flex-col justify-between gap-5">
@@ -395,7 +586,7 @@
               <span data-i18n="hero_kicker">TAIWAN · START AT NATIONAL MUSEUM OF MODERN ART, TAINAN</span>
             </div>
 
-            <h1 class="font-editorial italic font-bold text-5xl sm:text-6xl lg:text-7xl leading-[0.94] text-ink-adaptive tracking-tight">
+            <h1 class="landing-title font-editorial italic font-bold text-ink-adaptive tracking-tight">
               <span data-i18n="hero_title_1">Contemporary</span><br />
               <span data-i18n="hero_title_2">Tainan.</span>
             </h1>
@@ -423,7 +614,7 @@
               </div>
             </div>
 
-            <div id="preset-characters-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3 items-end justify-items-center py-3 relative z-10"></div>
+            <div id="preset-characters-grid" class="grid grid-cols-3 gap-2 sm:gap-3 items-end justify-items-center py-3 relative z-10"></div>
 
             <div class="flex flex-wrap gap-2 pt-3 border-t border-[#1E201E]/10 text-[11px] text-[#585D58]">
               <span class="px-2.5 py-1 rounded-full bg-white/85 border border-[#1E201E]/15" data-i18n="pill_1">01 點選任一角色切換主角</span>
@@ -455,7 +646,7 @@
               </div>
             </div>
 
-            <div class="space-y-3.5 max-h-[370px] overflow-y-auto pr-1">
+            <div class="space-y-3.5 lg:max-h-[370px] lg:overflow-y-auto lg:pr-1">
               <div>
                 <div class="flex justify-between text-[11px] font-semibold uppercase tracking-wider text-muted-adaptive mb-1.5">
                   <span data-i18n="lbl_skin">膚色 Skin Tone</span>
@@ -464,7 +655,7 @@
                 <div id="ctrl-skin" class="flex gap-2.5 flex-wrap"></div>
               </div>
 
-              <div class="grid grid-cols-2 gap-3">
+              <div class="creator-proportions grid grid-cols-2 gap-3">
                 <div>
                   <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-adaptive mb-1.5" data-i18n="lbl_height">身高 Height</div>
                   <div id="ctrl-height" class="grid grid-cols-3 gap-1"></div>
@@ -554,7 +745,7 @@
 
           <!-- Route A Quick Stepper Bar -->
           <div class="p-2.5 sm:p-3 sketch-surface border-t border-current/10">
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="route-stepper"></div>
+            <div class="flex flex-wrap items-center gap-2" id="route-stepper"></div>
           </div>
         </div>
 
@@ -628,7 +819,7 @@
                 <span class="sketch-pill px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap" data-i18n="street_enter_door">進入場館 Enter</span>
               </button>
 
-              <div id="street-remote-layer" class="absolute inset-0 z-25 pointer-events-none"></div>
+              <div id="street-remote-layer" class="absolute inset-0 z-[25] pointer-events-none"></div>
 
               <div id="street-avatar" class="absolute z-30 pointer-events-none"
                    style="left: 16%; bottom: 6%; transform: translateX(-50%);">
@@ -648,21 +839,25 @@
               <span data-i18n="street_arch_story">建築筆記</span>
             </button>
 
-            <div id="street-story-popover" class="hidden absolute top-12 left-3 right-3 z-40 modal-paper-card p-3.5">
+          </div>
+
+            <div id="street-story-popover" class="hidden street-story-panel modal-paper-card p-3.5">
               <div class="flex justify-between items-start gap-2 mb-1">
                 <span class="text-xs font-bold uppercase tracking-wider text-[#5E7F60]" data-i18n="street_arch_story">建築筆記</span>
                 <button id="btn-close-story" class="text-xs font-bold px-2 py-0.5 rounded-full border border-[#1E201E]/20">✕</button>
               </div>
               <p id="street-story-text" class="text-xs leading-relaxed text-[#4A4F4A]"></p>
             </div>
-          </div>
 
-          <div class="p-2.5 sm:p-3 sketch-surface border-t border-current/10 flex items-center justify-between gap-2">
+          <div class="scene-controls p-2.5 sm:p-3 sketch-surface border-t border-current/10 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <button id="btn-street-left" class="sketch-pill w-10 h-9 flex items-center justify-center text-base font-bold active:scale-95">◀</button>
               <button id="btn-street-right" class="sketch-pill w-10 h-9 flex items-center justify-center text-base font-bold active:scale-95">▶</button>
               <span class="hidden sm:inline text-xs text-muted-adaptive ml-1" data-i18n="street_walk_tip">走近大門或直接點大門進入室內</span>
             </div>
+            <button id="btn-street-photowall-compact" class="sketch-pill px-3 py-2 text-xs font-semibold">
+              <span data-i18n="street_photo_wall">照片牆</span>
+            </button>
             <button id="btn-street-enter-main" class="sketch-btn-dark px-3.5 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
               <span data-i18n="street_enter_door">進入場館 Enter</span>
               <span>→</span>
@@ -711,6 +906,7 @@
 
         <!-- Left (8 cols): Faithful Hand-Drawn Architectural Interior Stage + Controls -->
         <div class="md:col-span-8 sketch-card overflow-hidden flex flex-col">
+          <div id="interior-stage-floors" class="flex items-center gap-1 sketch-surface border-b border-current/10"></div>
           <div id="interior-stage" class="relative w-full aspect-[16/9] min-h-[250px] select-none overflow-hidden cursor-pointer bg-[#EAE3D5]">
             <!-- Panoramic 165% Walkable Interior World (Stroll freely across wider rooms!) -->
             <div id="interior-world" class="pan-world" style="width: 122%;">
@@ -737,7 +933,7 @@
               <div id="interior-stations" class="absolute inset-0 z-20 pointer-events-none"></div>
 
               <!-- Remote Online Players Inside Floor -->
-              <div id="interior-remote-layer" class="absolute inset-0 z-25 pointer-events-none"></div>
+              <div id="interior-remote-layer" class="absolute inset-0 z-[25] pointer-events-none"></div>
 
               <!-- Chibi Avatar Inside Real Architectural Space -->
               <div id="interior-avatar" class="absolute z-30 pointer-events-none"
@@ -747,9 +943,6 @@
                 <div class="w-10 h-2.5 bg-black/35 rounded-full mx-auto -mt-1 blur-[2px]"></div>
               </div>
             </div>
-
-            <!-- Floating Quick Floor Switcher (Fixed over viewport!) -->
-            <div id="interior-stage-floors" class="absolute top-2.5 left-2.5 right-2.5 z-30 flex items-center gap-1 overflow-x-auto no-scrollbar pointer-events-auto"></div>
 
             <!-- Floor Transition Overlay (Elevator/Escalator glide feedback) -->
             <div id="interior-transition-overlay" class="hidden absolute inset-0 z-40 bg-[#1E201E]/65 backdrop-blur-xs flex flex-col items-center justify-center text-[#FFFDF8] gap-1.5">
@@ -817,20 +1010,21 @@
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
         <!-- Left (8 cols): Fairy-Lit Centennial Banyan Tree with SMU × NCKU Sign, Hanging Polaroids & Video Ornaments -->
-        <div class="md:col-span-8 sketch-card overflow-hidden relative flex flex-col justify-between">
-          <div id="ncku-tree-stage" class="relative w-full aspect-[16/9] min-h-[270px] select-none overflow-hidden bg-[#1D2433]">
-            <img id="ncku-banyan-img" src="" alt="NCKU Centennial Banyan Tree" class="w-full h-full object-cover pointer-events-none" />
+        <div class="ncku-gallery md:col-span-8 sketch-card overflow-hidden flex flex-col">
+          <div class="ncku-scene">
+            <div id="ncku-tree-stage" class="relative w-full aspect-[16/9] min-h-[270px] select-none overflow-hidden bg-[#1D2433]">
+              <img id="ncku-banyan-img" src="" alt="NCKU Centennial Banyan Tree" class="w-full h-full object-cover pointer-events-none" />
 
-            <!-- Glowing Hanging SMU × NCKU Canopy Signboard -->
-            <div class="absolute top-[7%] left-1/2 -translate-x-1/2 z-25 smu-ncku-sign px-4 sm:px-5 py-1.5 rounded-full bg-[#1E201E]/92 border-2 border-[#F4C95D] text-[#FFFDF8] flex items-center gap-2 whitespace-nowrap">
-              <span class="text-[#F4C95D] text-xs">✦</span>
-              <span class="font-editorial italic font-bold text-sm sm:text-lg tracking-wider text-[#FDE68A]">About Us</span>
-              <span class="text-[10px] font-mono text-[#9BE09E] hidden sm:inline">TAINAN 2026</span>
-              <span class="text-[#F4C95D] text-xs">✦</span>
+              <!-- Glowing Hanging SMU × NCKU Canopy Signboard -->
+              <div class="absolute top-[7%] left-1/2 -translate-x-1/2 z-[25] smu-ncku-sign px-4 sm:px-5 py-1.5 rounded-full bg-[#1E201E]/92 border-2 border-[#F4C95D] text-[#FFFDF8] flex items-center gap-2 whitespace-nowrap">
+                <span class="text-[#F4C95D] text-xs">✦</span>
+                <span class="font-editorial italic font-bold text-sm sm:text-lg tracking-wider text-[#FDE68A]">About Us</span>
+                <span class="text-[10px] font-mono text-[#9BE09E] hidden sm:inline">TAINAN 2026</span>
+                <span class="text-[#F4C95D] text-xs">✦</span>
+              </div>
+
             </div>
-
-            <!-- Hanging Polaroids & Video Ornaments Container (rendered by JS) -->
-            <div id="ncku-ornaments-layer" class="absolute inset-0 z-20"></div>
+            <div id="ncku-ornaments-layer" class="ornament-list"></div>
           </div>
 
           <div class="p-2.5 sm:p-3 sketch-surface border-t border-current/10 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -1187,6 +1381,7 @@
         btn_back_map: '返回地圖',
         btn_back_street: '街景',
         street_controls_hint: '點擊地面走路 · 或按 ← → 鍵',
+        street_photo_wall: '照片牆',
         street_arch_story: '建築筆記',
         street_enter_door: '進入場館 Enter',
         photowall_btn_short: '拍貼合照牆',
@@ -1255,6 +1450,7 @@
         btn_back_map: 'Back to Map',
         btn_back_street: 'Street',
         street_controls_hint: 'Tap ground to walk · or use ← → keys',
+        street_photo_wall: 'Photo Wall',
         street_arch_story: 'Architecture Note',
         street_enter_door: 'Enter Venue',
         photowall_btn_short: 'Photo Wall',
@@ -2593,8 +2789,8 @@
           </div>
         ` : '';
         btn.innerHTML = `
-          <div class="w-16 sm:w-20 ${isSelected ? 'chibi-pop' : 'group-hover:-translate-y-1 transition'}">${renderChibiSVG(cfg, 1)}</div>
-          <span class="mt-1 text-[11px] font-bold text-[#1E201E] truncate max-w-full">${L(char.name)}</span>
+          <div class="w-16 max-w-full sm:w-20 ${isSelected ? 'chibi-pop' : 'group-hover:-translate-y-1 transition'}">${renderChibiSVG(cfg, 1)}</div>
+          <span class="mt-1 text-[11px] font-bold text-[#1E201E] max-w-full">${L(char.name)}</span>
           ${adelaSocials}
           <span class="text-[9px] text-[#4F6F82]">${isSelected ? '●' : ''}</span>
         `;
@@ -2645,7 +2841,7 @@
         list.forEach(item => {
           const active = state.avatar[key] === item.id;
           const b = document.createElement('button');
-          b.className = `px-2 py-1.5 rounded-xl text-[11px] font-semibold border transition truncate ${
+          b.className = `px-2 py-1.5 rounded-xl text-xs font-semibold border transition ${
             active
               ? 'bg-[#1E201E] text-[#FFFDF8] border-[#1E201E]'
               : 'bg-[#F6F1E7] text-[#3A3E3A] border-[#1E201E]/20 hover:bg-white'
@@ -2695,8 +2891,10 @@
         pin.className = `map-pin ${isActive ? 'map-pin-active' : ''}`;
         pin.style.left = `${v.mapPos.x}%`;
         pin.style.top = `${v.mapPos.y}%`;
+        pin.setAttribute('aria-label', L(v.name));
         pin.innerHTML = `
-          <div class="flex flex-col items-center">
+          <span class="map-pin-number" aria-hidden="true">${v.order}</span>
+          <div class="map-pin-label flex flex-col items-center">
             <div class="px-2.5 sm:px-3 py-1 rounded-full border-2 border-[#1E201E] shadow-md flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs font-bold ${
               isActive ? 'bg-[#1E201E] text-[#FFFDF8]' : 'bg-[#FFFDF8] text-[#1E201E]'
             }">
@@ -2716,15 +2914,18 @@
             ? 'bg-[#1E201E] text-[#FFFDF8] border-[#1E201E]'
             : 'bg-[#FFFDF8] text-[#1E201E] border-[#1E201E]/20 hover:bg-[#E6EFE6]'
         }`;
-        stepBtn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${v.stampColor};"></span><span>${v.order} ${L(v.shortName)}</span>${stamped ? '<span>✓</span>' : ''}`;
+        stepBtn.innerHTML = `<span class="w-2 h-2 rounded-full shrink-0" style="background:${v.stampColor};"></span><span>${v.order} ${L(v.shortName)}</span>${stamped ? '<span>✓</span>' : ''}`;
         stepBtn.addEventListener('click', () => walkToMapVenue(v.id));
-        stepper.appendChild(stepBtn);
+        const step = document.createElement('div');
+        step.className = 'route-step flex items-center gap-1';
+        step.appendChild(stepBtn);
+        stepper.appendChild(step);
 
         if (i < VENUES.length - 1) {
           const arrow = document.createElement('span');
           arrow.className = 'shrink-0 text-[10px] font-semibold text-[#5E7F60] px-1';
           arrow.textContent = i === 0 ? '3m →' : i === 1 ? '4m →' : '15m →';
-          stepper.appendChild(arrow);
+          step.appendChild(arrow);
         }
       });
 
@@ -2733,8 +2934,10 @@
       nckuPin.className = 'map-pin z-30';
       nckuPin.style.left = '80%';
       nckuPin.style.top = '27%';
+      nckuPin.setAttribute('aria-label', 'About Us');
       nckuPin.innerHTML = `
-        <div class="flex flex-col items-center">
+        <span class="map-pin-number" aria-hidden="true">★</span>
+        <div class="map-pin-label flex flex-col items-center">
           <div class="smu-ncku-sign px-2.5 sm:px-3 py-1 rounded-full border-2 border-[#F4C95D] bg-[#1F3A2B] text-[#FFFDF8] flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs font-bold">
             <span>🌳</span>
             <span>${state.lang === 'zh' ? 'About Us · 成大榕園' : 'About Us · NCKU'}</span>
@@ -3017,7 +3220,7 @@
         `;
       }
 
-      // Floating Quick Floor Switcher inside Stage + Left Directory Buttons
+      // Floor controls above the scene and in the directory.
       const stageFloorsEl = document.getElementById('interior-stage-floors');
       if (stageFloorsEl) {
         stageFloorsEl.innerHTML = '';
@@ -3048,7 +3251,7 @@
             ? 'bg-[#1E201E] text-[#FFFDF8] border-[#1E201E]'
             : 'bg-[#F6F1E7] text-[#1E201E] border-[#1E201E]/20 hover:bg-white'
         }`;
-        b.innerHTML = `<span class="truncate"><span class="font-mono mr-1.5 opacity-75">${fl.id}</span>${L(fl.label).replace(fl.id, '').trim()}</span>`;
+        b.innerHTML = `<span><span class="font-mono mr-1.5 opacity-75">${fl.id}</span>${L(fl.label).replace(fl.id, '').trim()}</span>`;
         b.addEventListener('click', () => transitionToFloor(idx, v.elevatorStyle === 'hayashi' ? '1932 POINTER LIFT' : 'MOVING TO'));
         btnsEl.appendChild(b);
       });
@@ -3067,10 +3270,11 @@
         const pin = document.createElement('button');
         pin.className = `pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 transition hover:scale-105 ${isActive ? 'scale-105 z-30' : 'z-20'}`;
         pin.style.left = `${st.x}%`;
-        // Keep pins in upper-mid zone (34%-54%) and slightly staggered so they NEVER overlap each other or cover the chibi on mobile!
+        // Stagger scene markers vertically. Full labels sit below the scene.
         const baseY = Math.min(54, Math.max(32, (st.y || 62) - 18));
         const staggerY = baseY + (idx % 2 === 0 ? -5 : 5);
         pin.style.top = `${staggerY}%`;
+        pin.setAttribute('aria-label', `${st.code} · ${L(st.tag)}`);
 
         let dotBg = '#1E201E';
         if (isStamp) dotBg = v.stampColor;
@@ -3082,7 +3286,6 @@
             isActive ? 'bg-[#1E201E] text-[#FFFDF8]' : 'bg-[#FFFDF8]/95 text-[#1E201E]'
           }">
             <span class="px-1.5 py-0.2 rounded-full text-[9px] font-mono text-white" style="background:${dotBg};">${st.code}</span>
-            <span class="hidden sm:inline">${L(st.tag)}</span>
           </span>
         `;
         pin.addEventListener('click', (e) => {
@@ -4393,18 +4596,18 @@
             : '';
           btn.innerHTML = `
             <div class="w-0.5 h-3.5 bg-[#F4C95D]"></div>
-            <div class="p-1 pb-2 rounded-md bg-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] scale-110 ring-2 ring-[#F4C95D]' : 'border-[#1E201E]'} shadow-lg group-hover:scale-110 transition w-14 sm:w-18">
+            <div class="ornament-card p-1 pb-2 rounded-md bg-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] ring-2 ring-[#F4C95D]' : 'border-[#1E201E]'} shadow-lg group-hover:scale-110 transition w-14 sm:w-18">
               <div class="relative w-full h-9 sm:h-11 overflow-hidden rounded-[2px] border border-[#1E201E]/20">
                 <img src="${thumbSrc}" class="w-full h-full object-cover" />
                 ${playOverlay}
               </div>
-              <div class="text-[8px] sm:text-[9px] font-bold text-[#1E201E] truncate mt-0.5 text-center">${orn.label}</div>
+              <div class="ornament-caption text-[10px] font-bold text-[#1E201E] mt-0.5 text-center">${orn.label}</div>
             </div>
           `;
         } else {
           btn.innerHTML = `
             <div class="w-0.5 h-3.5 bg-[#F4C95D]"></div>
-            <div class="px-2 py-1.5 rounded-full bg-[#B54638] text-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] scale-110 ring-2 ring-[#F4C95D]' : 'border-[#FFFDF8]'} shadow-lg group-hover:scale-110 transition text-[10px] font-bold whitespace-nowrap">
+            <div class="px-2 py-1.5 rounded-full bg-[#B54638] text-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] ring-2 ring-[#F4C95D]' : 'border-[#FFFDF8]'} shadow-lg group-hover:scale-110 transition text-[10px] font-bold whitespace-nowrap">
               ${orn.label}
             </div>
           `;
@@ -4527,7 +4730,7 @@
           card.className = 'p-1.5 bg-[#FFFDF8] rounded-xl border border-[#1E201E]/25 shadow-sm flex flex-col gap-1';
           card.innerHTML = `
             <img src="${item.dataUrl}" class="w-full h-36 object-contain rounded bg-[#F5EFE2]" />
-            <div class="text-[10px] font-bold text-[#1E201E] truncate text-center">${item.caption}</div>
+            <div class="text-[11px] font-bold text-[#1E201E] text-center">${item.caption}</div>
           `;
           grid.appendChild(card);
         });
@@ -4537,35 +4740,23 @@
     }
 
     function init() {
-      document.getElementById('splash-color-logo').src = IMG_ASSETS.logoColor;
-      document.getElementById('splash-strip-hayashi').src = IMG_ASSETS.teamHayashi4cut;
-      document.getElementById('splash-strip-moma').src = IMG_ASSETS.teamMoma4cut;
-      const splashVid = document.getElementById('splash-creation-video');
-      if (splashVid) { splashVid.src = IMG_ASSETS.vidCreation; splashVid.play().catch(() => {}); }
       document.getElementById('nav-logo-black').src = IMG_ASSETS.logoBlack;
       document.getElementById('nav-logo-white').src = IMG_ASSETS.logoWhite;
       getMonoLogoImg('black'); getMonoLogoImg('white');
 
-      // Intro Splash Cover: smoothly slide up on scroll, touch swipe, keydown, or click
-      const splashEl = document.getElementById('intro-splash');
-      let splashDismissed = false;
-      const dismissSplash = () => {
-        if (splashDismissed || !splashEl) return;
-        splashDismissed = true;
-        splashEl.classList.add('splash-dismissed');
+      const splash = document.getElementById('intro-splash');
+      const enter = document.getElementById('btn-enter-splash');
+      enter.addEventListener('click', () => {
+        splash.classList.add('splash-dismissed');
+        splash.inert = true;
+        document.getElementById('splash-creation-video').pause();
+        document.body.classList.remove('splash-open');
+        document.getElementById('site-header').inert = false;
+        document.getElementById('site-main').inert = false;
+        document.getElementById('btn-home-logo').focus({ preventScroll: true });
         playChime();
-        setTimeout(() => { splashEl.style.display = 'none'; }, 820);
-      };
-      if (splashEl) {
-        splashEl.addEventListener('click', dismissSplash);
-        splashEl.addEventListener('wheel', (e) => { if (e.deltaY > 8) dismissSplash(); }, { passive: true });
-        let touchStartY = 0;
-        splashEl.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
-        splashEl.addEventListener('touchmove', (e) => { if (touchStartY - e.touches[0].clientY > 24) dismissSplash(); }, { passive: true });
-        window.addEventListener('keydown', (e) => {
-          if (!splashDismissed && ['ArrowDown', 'Enter', ' '].includes(e.key)) dismissSplash();
-        });
-      }
+        setTimeout(() => splash.remove(), 820);
+      }, { once: true });
 
       document.getElementById('map-bg-day').src = IMG_ASSETS.mapDay;
       document.getElementById('map-bg-night').src = IMG_ASSETS.mapNight;
@@ -4659,9 +4850,11 @@
         const rect = world.getBoundingClientRect();
         moveStreetTo(((e.clientX - rect.left) / rect.width) * 100);
       });
-      document.getElementById('btn-street-photowall').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openPhotoWallModal(state.activeVenueId, 'street');
+      ['btn-street-photowall', 'btn-street-photowall-compact'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPhotoWallModal(state.activeVenueId, 'street');
+        });
       });
       function bindHoldWalk(btnId, stepFn) {
         const el = document.getElementById(btnId);
