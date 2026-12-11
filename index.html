@@ -371,7 +371,18 @@
     #site-main, .modal-paper-card { overflow-wrap: anywhere; }
     #site-main button, .modal-paper-card button { max-width: 100%; }
     .landing-title { font-size: clamp(2.125rem, 11vw, 4.5rem); line-height: 1.04; }
-    #preset-characters-grid > button { width: 100%; min-width: 0; }
+    .character-card { display: flex; flex-direction: column; width: 100%; min-width: 0; height: 100%; }
+    .character-card > button { flex: 1; width: 100%; min-width: 0; }
+    .character-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: .125rem; padding: 0 .125rem .25rem; }
+    .character-socials > a {
+      display: grid;
+      place-items: center;
+      width: 2.125rem;
+      min-height: 2.125rem;
+      border-radius: .5rem;
+      color: #4A504A;
+    }
+    .character-socials > a:hover, .character-socials > a:focus-visible { background: #E6EFE6; color: #1E201E; }
     #creator-live-preview { width: min(8rem, 38%); flex-shrink: 0; }
     #preview-summary, #input-ncku-video-url, #input-player-name, #input-custom-chat { min-width: 0; }
     #route-stepper button, #interior-quick-stations > button { flex-shrink: 1; text-align: left; }
@@ -614,7 +625,7 @@
               </div>
             </div>
 
-            <div id="preset-characters-grid" class="grid grid-cols-3 gap-2 sm:gap-3 items-end justify-items-center py-3 relative z-10"></div>
+            <div id="preset-characters-grid" class="grid grid-cols-3 gap-2 sm:gap-3 items-stretch py-3 relative z-10"></div>
 
             <div class="flex flex-wrap gap-2 pt-3 border-t border-[#1E201E]/10 text-[11px] text-[#585D58]">
               <span class="px-2.5 py-1 rounded-full bg-white/85 border border-[#1E201E]/15" data-i18n="pill_1">01 點選任一角色切換主角</span>
@@ -1550,16 +1561,16 @@
     const PRESET_CHARACTERS = [
       {
         id: 'adela',
-        name: { zh: 'Adela', en: 'Adela' },
+        name: 'Adela Wen',
         role: { zh: '台南探索', en: 'Explorer' },
-        greeting: { zh: '嗨！我是 Adela，一起從臺南國家美術館出發收集明信片吧！', en: 'Hi! I’m Adela—let’s start at MoMA Tainan and collect our 4-color postcard!' },
+        greeting: { zh: '嗨！我是 Adela Wen，一起從臺南國家美術館出發收集明信片吧！', en: 'Hi! I’m Adela Wen. Let’s start at MoMA Tainan and collect our 4-color postcard!' },
         skin: 'warm', height: 'medium', body: 'slim',
         hairstyle: 'wavy_long', haircolor: 'espresso',
         top: 'strapless', topcolor: 'black', hat: 'none', bag: true
       },
       {
         id: 'member2',
-        name: { zh: 'Evanael', en: 'Evanael' },
+        name: 'Evanael Jevico Garcia',
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '國美館大廳的手扶梯和斜撐電梯塔光影超美！', en: 'The escalator & truss elevator light inside MoMA Tainan is unreal!' },
         skin: 'warm', height: 'medium', body: 'regular',
@@ -1568,7 +1579,7 @@
       },
       {
         id: 'member3',
-        name: { zh: 'Joel', en: 'Joel' },
+        name: 'Joel Lim',
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '好想工作室的薄荷綠置物櫃跟投影幕超有創客感！', en: 'Good Ideas Studio’s mint lockers & AI talk stage feel so alive!' },
         skin: 'fair', height: 'tall', body: 'broad',
@@ -1577,7 +1588,7 @@
       },
       {
         id: 'member4',
-        name: { zh: 'Vanessa', en: 'Vanessa' },
+        name: 'Vanessa Yusuf',
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '臺南市美術館的古蹟迴廊和百年大榕樹一定要逛！', en: 'Don’t miss the heritage arches & giant banyan tree at Tainan Art Museum!' },
         skin: 'warm', height: 'medium', body: 'regular',
@@ -1586,7 +1597,7 @@
       },
       {
         id: 'member5',
-        name: { zh: 'N', en: 'N' },
+        name: 'Nailun Sham',
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '晚上的林百貨點燈後跟白天完全不一樣耶！', en: 'Hayashi Department Store glowing gold at night looks magical!' },
         skin: 'warm', height: 'medium', body: 'regular',
@@ -1595,7 +1606,7 @@
       },
       {
         id: 'member6',
-        name: { zh: 'Fiona', en: 'Fiona' },
+        name: 'Fiona Wijaya',
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '記得去每館的四格拍貼機留下合照喔！', en: 'Don’t forget to snap a 4-cut strip at every venue’s photobooth!' },
         skin: 'warm', height: 'medium', body: 'slim',
@@ -1603,6 +1614,15 @@
         top: 'tee', topcolor: 'black', hat: 'glasses', bag: false
       }
     ];
+
+    const PRESET_SOCIALS = {
+      adela: { instagram: 'adlawenee', linkedin: 'adelawen' },
+      member2: { instagram: 'evanaaeljevicoo', linkedin: 'evanaeljevico' },
+      member3: { instagram: 'joellimyh27', linkedin: 'joel-lim-38145b347' },
+      member4: { instagram: 'vanessaysf', linkedin: 'vanessa-yusuf-ba00bb213' },
+      member5: { instagram: 'nailunshm', linkedin: 'nailunsham' },
+      member6: { instagram: 'fifiwjy', linkedin: 'fionawijaya06' }
+    };
 
     /* ============================================================================
        3. GROUNDED TAINAN VENUES (WITH FAITHFUL REAL-PHOTO HAND-DRAWN INTERIORS)
@@ -2766,33 +2786,37 @@
       PRESET_CHARACTERS.forEach((char) => {
         const isSelected = state.selectedPresetId === char.id;
         const cfg = isSelected ? state.avatar : char;
-        const btn = document.createElement('button');
-        btn.className = `group flex flex-col items-center p-1.5 rounded-2xl transition ${
-          isSelected ? 'bg-white/95 ring-2 ring-[#1E201E] shadow-md -translate-y-1' : 'hover:bg-white/60'
+        const name = L(char.name);
+        const { instagram, linkedin } = PRESET_SOCIALS[char.id];
+        const card = document.createElement('div');
+        card.className = `character-card rounded-2xl transition ${
+          isSelected ? 'bg-white/95 ring-2 ring-[#1E201E] shadow-md' : 'hover:bg-white/60'
         }`;
-        const adelaSocials = char.id === 'adela' ? `
-          <div class="mt-1 flex items-center justify-center gap-1.5" onclick="event.stopPropagation()">
-            <a href="https://www.instagram.com/adlawenee?lqvp=bnVldTk3aXR1aWNh&utm_source=qr" target="_blank" rel="noopener noreferrer" title="Adela Instagram"
-               class="text-[#1E201E]/65 hover:text-[#1E201E] transition" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group flex flex-col items-center p-1.5 rounded-2xl';
+        btn.setAttribute('aria-pressed', isSelected);
+        const socials = document.createElement('div');
+        socials.className = 'character-socials';
+        socials.innerHTML = `
+            <a href="https://www.instagram.com/${instagram}/" target="_blank" rel="noopener noreferrer"
+               title="${name} · Instagram" aria-label="${name} · Instagram">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
-            <a href="https://www.linkedin.com/in/adelawen" target="_blank" rel="noopener noreferrer" title="Adela LinkedIn"
-               class="text-[#1E201E]/65 hover:text-[#1E201E] transition" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current">
+            <a href="https://www.linkedin.com/in/${linkedin}" target="_blank" rel="noopener noreferrer"
+               title="${name} · LinkedIn" aria-label="${name} · LinkedIn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 fill-current">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
             </a>
-          </div>
-        ` : '';
+        `;
         btn.innerHTML = `
           <div class="w-16 max-w-full sm:w-20 ${isSelected ? 'chibi-pop' : 'group-hover:-translate-y-1 transition'}">${renderChibiSVG(cfg, 1)}</div>
-          <span class="mt-1 text-[11px] font-bold text-[#1E201E] max-w-full">${L(char.name)}</span>
-          ${adelaSocials}
-          <span class="text-[9px] text-[#4F6F82]">${isSelected ? '●' : ''}</span>
+          <span class="mt-1 text-xs font-bold leading-tight text-[#1E201E] max-w-full">${name}</span>
         `;
         btn.addEventListener('click', () => {
           playChime();
@@ -2802,7 +2826,8 @@
           renderLandingStage();
           renderAvatarCreator();
         });
-        grid.appendChild(btn);
+        card.append(btn, socials);
+        grid.appendChild(card);
       });
     }
 
@@ -4458,7 +4483,7 @@
     const NCKU_ORNAMENTS = [
       { id: 'orn_moma', type: 'photo', venueId: 'moma', x: 22, y: 34, label: '01 臺南國美館', title: '臺南國美館 · 組員實拍四格拍貼', desc: '我們全組 6 人在臺南國家美術館拍的黑白四格拍貼實拍照！', bgKey: 'streetMoma', customImg: IMG_ASSETS.teamMoma4cut },
       { id: 'orn_hayashi', type: 'photo', venueId: 'hayashi', x: 39, y: 26, label: '02 林百貨', title: '林百貨 · 昭和指針電梯組員實拍四格', desc: '我們全組 6 人在林百貨復古底片框拍的四格拍貼實拍照！', bgKey: 'intHayashiRoof', customImg: IMG_ASSETS.teamHayashi4cut },
-      { id: 'orn_visit', type: 'photo', venueId: 'goodideas', x: 60, y: 27, label: '03 參觀台南', title: '參觀台南 · 實地走訪紀錄（標記處是背著臘腸狗書包的 Joel！）', desc: '實地參觀台南創意空間的現場紀錄——右邊背著灰色書包、掛著可愛臘腸狗吊飾的就是 Joel！', bgKey: 'visitTainan', customImg: IMG_ASSETS.visitTainan },
+      { id: 'orn_visit', type: 'photo', venueId: 'goodideas', x: 60, y: 27, label: '03 參觀台南', title: '參觀台南 · 實地走訪紀錄（標記處是背著臘腸狗書包的 Joel Lim！）', desc: '實地參觀台南創意空間的現場紀錄——右邊背著灰色書包、掛著可愛臘腸狗吊飾的就是 Joel Lim！', bgKey: 'visitTainan', customImg: IMG_ASSETS.visitTainan },
       { id: 'orn_ideas1', type: 'photo', venueId: 'moma', x: 77, y: 36, label: '04 產出靈感 #1', title: '產出靈感的過程 · KJ 法便利貼分群', desc: '紀錄我們產出靈感的過程：把走訪台南各場館的觀察、美食與展覽亮點一張張寫上便利貼分類整理。', bgKey: 'ideas1', customImg: IMG_ASSETS.ideas1 },
       { id: 'orn_ideas2', type: 'photo', venueId: 'tnam', x: 32, y: 55, label: '05 產出靈感 #2', title: '產出靈感的過程 · 腦力激盪發想圖', desc: '紀錄我們產出靈感的過程：圍繞著如何讓外籍生愛上當代台南，一步步發想出四色明信片與館內拍貼機！', bgKey: 'ideas2', customImg: IMG_ASSETS.ideas2 },
       { id: 'orn_know', type: 'local_video', venueId: 'goodideas', x: 67, y: 55, label: '🎬 更認識台南', title: '更認識台南 · 實地導覽短片 (0:06)', desc: '走進台南在地文創與共創空間，聽著導覽一步步更認識當代台南的活力！', bgKey: 'vidKnowTainanPoster', videoSrc: IMG_ASSETS.vidKnowTainan }
