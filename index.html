@@ -260,8 +260,8 @@
       animation: floatBounce 1.8s ease-in-out infinite;
     }
     .nav-logo-white { display: none; }
-    body.theme-night .nav-logo-black { display: none; }
-    body.theme-night .nav-logo-white { display: block; }
+    body.night-mode .nav-logo-black { display: none; }
+    body.night-mode .nav-logo-white { display: block; }
 
     .modal-paper-card {
       background: #F6F1E7 !important;
@@ -289,6 +289,15 @@
         <p class="text-xs sm:text-sm text-[#555A55] max-w-md leading-relaxed">
           Rediscover Tainan in colour—start at the National Museum of Modern Art, stroll through 1932 Hayashi Department Store, Tainan Art Museum, and You’ai Market’s maker hub, collect your 4-layer watercolor postcard, and snap 4-cut strips with friends.
         </p>
+
+        <!-- Auto-playing Looping Creation & Discussion Short Reel -->
+        <div class="w-full max-w-[340px] sm:max-w-[400px] rounded-2xl overflow-hidden border border-[#1E201E]/15 shadow-[0_10px_28px_rgba(0,0,0,0.10)] bg-[#14171D] relative group" onclick="event.stopPropagation()">
+          <video id="splash-creation-video" src="" autoplay muted loop playsinline class="w-full aspect-[16/9] object-cover block"></video>
+          <div class="absolute top-2 left-2.5 px-2 py-0.5 rounded-full bg-black/55 text-white text-[9px] font-mono tracking-wider backdrop-blur-xs flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F87171] animate-pulse"></span>
+            <span>BEHIND THE SCENES · CREATION REEL</span>
+          </div>
+        </div>
 
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
           <button id="btn-enter-splash" class="sketch-btn-dark px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-md">
@@ -843,6 +852,7 @@
             <div id="ncku-insp-media" class="w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#1E201E]/20 bg-[#FAF5E9] flex items-center justify-center relative cursor-zoom-in group" title="點擊放大檢視照片">
               <canvas id="ncku-polaroid-canvas" width="480" height="360" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"></canvas>
               <iframe id="ncku-video-iframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <video id="ncku-local-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#1E201E]/80 text-[#FFFDF8] text-[10px] font-semibold backdrop-blur-sm shadow pointer-events-none">🔍 點擊放大</span>
             </div>
 
@@ -1383,7 +1393,7 @@
         name: { zh: 'N', en: 'N' },
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '晚上的林百貨點燈後跟白天完全不一樣耶！', en: 'Hayashi Department Store glowing gold at night looks magical!' },
-        skin: 'olive', height: 'medium', body: 'regular',
+        skin: 'warm', height: 'medium', body: 'regular',
         hairstyle: 'wavy_long', haircolor: 'espresso',
         top: 'collared', topcolor: 'sky', hat: 'none', bag: false
       },
@@ -1392,7 +1402,7 @@
         name: { zh: 'Fiona', en: 'Fiona' },
         role: { zh: '台南探索', en: 'Explorer' },
         greeting: { zh: '記得去每館的四格拍貼機留下合照喔！', en: 'Don’t forget to snap a 4-cut strip at every venue’s photobooth!' },
-        skin: 'fair', height: 'short', body: 'slim',
+        skin: 'warm', height: 'medium', body: 'slim',
         hairstyle: 'wavy_long', haircolor: 'ink',
         top: 'tee', topcolor: 'black', hat: 'glasses', bag: false
       }
@@ -1430,7 +1440,13 @@
       logoBlack: './opt_logo_black.png',
       logoWhite: './opt_logo_white.png',
       teamHayashi4cut: './opt_team_hayashi_4cut.jpg',
-      teamMoma4cut: './opt_team_moma_4cut.jpg'
+      teamMoma4cut: './opt_team_moma_4cut.jpg',
+      visitTainan: './opt_visit_tainan.jpg',
+      ideas1: './opt_ideas_1.jpg',
+      ideas2: './opt_ideas_2.jpg',
+      vidCreation: './opt_vid_creation.mp4',
+      vidKnowTainan: './opt_vid_know_tainan.mp4',
+      vidKnowTainanPoster: './opt_vid_know_tainan_poster.jpg'
     };
 
     const VENUES = [
@@ -2348,6 +2364,12 @@
     function applyDayNightTheme() {
       const info = getTaiwanTimeInfo();
       document.body.classList.toggle('night-mode', state.isNight);
+      const lb = document.getElementById('nav-logo-black');
+      const lw = document.getElementById('nav-logo-white');
+      if (lb && lw) {
+        lb.style.display = state.isNight ? 'none' : 'block';
+        lw.style.display = state.isNight ? 'block' : 'none';
+      }
       document.getElementById('daynight-icon').textContent = state.isNight ? '🌙' : '☀️';
       document.getElementById('tw-clock-label').textContent = info.label;
 
@@ -2552,9 +2574,28 @@
         btn.className = `group flex flex-col items-center p-1.5 rounded-2xl transition ${
           isSelected ? 'bg-white/95 ring-2 ring-[#1E201E] shadow-md -translate-y-1' : 'hover:bg-white/60'
         }`;
+        const adelaSocials = char.id === 'adela' ? `
+          <div class="mt-1 flex items-center justify-center gap-1.5" onclick="event.stopPropagation()">
+            <a href="https://www.instagram.com/adlawenee?lqvp=bnVldTk3aXR1aWNh&utm_source=qr" target="_blank" rel="noopener noreferrer" title="Adela Instagram"
+               class="text-[#1E201E]/65 hover:text-[#1E201E] transition" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/adelawen" target="_blank" rel="noopener noreferrer" title="Adela LinkedIn"
+               class="text-[#1E201E]/65 hover:text-[#1E201E] transition" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+          </div>
+        ` : '';
         btn.innerHTML = `
           <div class="w-16 sm:w-20 ${isSelected ? 'chibi-pop' : 'group-hover:-translate-y-1 transition'}">${renderChibiSVG(cfg, 1)}</div>
           <span class="mt-1 text-[11px] font-bold text-[#1E201E] truncate max-w-full">${L(char.name)}</span>
+          ${adelaSocials}
           <span class="text-[9px] text-[#4F6F82]">${isSelected ? '●' : ''}</span>
         `;
         btn.addEventListener('click', () => {
@@ -4212,12 +4253,12 @@
     const POSES_POOL = ['peace', 'cheer', 'heart', 'cool', 'jump', 'peace'];
 
     const NCKU_ORNAMENTS = [
-      { id: 'orn_moma', type: 'photo', venueId: 'moma', x: 24, y: 34, label: '01 臺南國美館', title: '臺南國美館 · 組員實拍四格拍貼！', desc: '我們全組 6 人在臺南國家美術館拍的黑白四格拍貼實拍照！', bgKey: 'streetMoma', customImg: IMG_ASSETS.teamMoma4cut },
-      { id: 'orn_hayashi', type: 'photo', venueId: 'hayashi', x: 40, y: 26, label: '02 林百貨', title: '林百貨 · 昭和指針電梯組員實拍四格！', desc: '我們全組 6 人在林百貨復古底片框拍的四格拍貼實拍照！', bgKey: 'intHayashiRoof', customImg: IMG_ASSETS.teamHayashi4cut },
-      { id: 'orn_tnam', type: 'photo', venueId: 'tnam', x: 60, y: 27, label: '03 臺南市美術館', title: '臺南市美術館 · 古蹟中庭大合照', desc: '明天替換成你們在市美館拱廊與大榕樹中庭的真實合照！', bgKey: 'intTnam', customImg: null },
-      { id: 'orn_youai', type: 'photo', venueId: 'goodideas', x: 76, y: 36, label: '04 友愛市場 1F', title: '友愛市場 1F · 可愛小店探險合照', desc: '明天替換成你們在友愛市場一樓可愛攤位前的合照！', bgKey: 'intYouai1f', customImg: null },
-      { id: 'orn_gi', type: 'photo', venueId: 'goodideas', x: 32, y: 54, label: '05 好想工作室', title: '好想工作室 2F · AI 創客基地合照', desc: '明天替換成你們在好想工作室薄荷綠置物櫃前的合照！', bgKey: 'intGi', customImg: null },
-      { id: 'orn_banyan', type: 'photo', venueId: 'moma', x: 68, y: 55, label: '06 成大榕園', title: 'About Us · 成大百年大榕樹下組員合照', desc: '明天替換成你們全組在成大光復校區大榕樹下的紀念大合照！', bgKey: 'nckuBanyan', customImg: null }
+      { id: 'orn_moma', type: 'photo', venueId: 'moma', x: 22, y: 34, label: '01 臺南國美館', title: '臺南國美館 · 組員實拍四格拍貼', desc: '我們全組 6 人在臺南國家美術館拍的黑白四格拍貼實拍照！', bgKey: 'streetMoma', customImg: IMG_ASSETS.teamMoma4cut },
+      { id: 'orn_hayashi', type: 'photo', venueId: 'hayashi', x: 39, y: 26, label: '02 林百貨', title: '林百貨 · 昭和指針電梯組員實拍四格', desc: '我們全組 6 人在林百貨復古底片框拍的四格拍貼實拍照！', bgKey: 'intHayashiRoof', customImg: IMG_ASSETS.teamHayashi4cut },
+      { id: 'orn_visit', type: 'photo', venueId: 'goodideas', x: 60, y: 27, label: '03 參觀台南', title: '參觀台南 · 實地走訪紀錄（標記處是背著臘腸狗書包的 Joel！）', desc: '實地參觀台南創意空間的現場紀錄——右邊背著灰色書包、掛著可愛臘腸狗吊飾的就是 Joel！', bgKey: 'visitTainan', customImg: IMG_ASSETS.visitTainan },
+      { id: 'orn_ideas1', type: 'photo', venueId: 'moma', x: 77, y: 36, label: '04 產出靈感 #1', title: '產出靈感的過程 · KJ 法便利貼分群', desc: '紀錄我們產出靈感的過程：把走訪台南各場館的觀察、美食與展覽亮點一張張寫上便利貼分類整理。', bgKey: 'ideas1', customImg: IMG_ASSETS.ideas1 },
+      { id: 'orn_ideas2', type: 'photo', venueId: 'tnam', x: 32, y: 55, label: '05 產出靈感 #2', title: '產出靈感的過程 · 腦力激盪發想圖', desc: '紀錄我們產出靈感的過程：圍繞著如何讓外籍生愛上當代台南，一步步發想出四色明信片與館內拍貼機！', bgKey: 'ideas2', customImg: IMG_ASSETS.ideas2 },
+      { id: 'orn_know', type: 'local_video', venueId: 'goodideas', x: 67, y: 55, label: '🎬 更認識台南', title: '更認識台南 · 實地導覽短片 (0:06)', desc: '走進台南在地文創與共創空間，聽著導覽一步步更認識當代台南的活力！', bgKey: 'vidKnowTainanPoster', videoSrc: IMG_ASSETS.vidKnowTainan }
     ];
 
     let activeNCKUOrnamentId = 'orn_moma';
@@ -4345,12 +4386,18 @@
         btn.style.left = `${orn.x}%`;
         btn.style.top = `${orn.y}%`;
 
-        if (orn.type === 'photo') {
+        if (orn.type === 'photo' || orn.type === 'local_video') {
           const thumbSrc = orn.customImg || IMG_ASSETS[orn.bgKey] || IMG_ASSETS.nckuBanyan;
+          const playOverlay = orn.type === 'local_video'
+            ? '<span class="absolute inset-0 flex items-center justify-center bg-black/30 text-white text-sm drop-shadow">▶</span>'
+            : '';
           btn.innerHTML = `
             <div class="w-0.5 h-3.5 bg-[#F4C95D]"></div>
             <div class="p-1 pb-2 rounded-md bg-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] scale-110 ring-2 ring-[#F4C95D]' : 'border-[#1E201E]'} shadow-lg group-hover:scale-110 transition w-14 sm:w-18">
-              <img src="${thumbSrc}" class="w-full h-9 sm:h-11 object-cover rounded-[2px] border border-[#1E201E]/20" />
+              <div class="relative w-full h-9 sm:h-11 overflow-hidden rounded-[2px] border border-[#1E201E]/20">
+                <img src="${thumbSrc}" class="w-full h-full object-cover" />
+                ${playOverlay}
+              </div>
               <div class="text-[8px] sm:text-[9px] font-bold text-[#1E201E] truncate mt-0.5 text-center">${orn.label}</div>
             </div>
           `;
@@ -4378,16 +4425,27 @@
 
       const canvas = document.getElementById('ncku-polaroid-canvas');
       const iframe = document.getElementById('ncku-video-iframe');
+      const localVid = document.getElementById('ncku-local-video');
       const swapPhoto = document.getElementById('ncku-swap-photo-box');
       const swapVideo = document.getElementById('ncku-swap-video-box');
 
       if (cur.type === 'photo') {
         canvas.classList.remove('hidden');
-        iframe.classList.add('hidden');
-        iframe.src = '';
+        iframe.classList.add('hidden'); iframe.src = '';
+        if (localVid) { localVid.pause(); localVid.classList.add('hidden'); }
         swapPhoto.classList.remove('hidden');
         swapVideo.classList.add('hidden');
         drawTeamGroupPhoto(canvas, IMG_ASSETS[cur.bgKey] || IMG_ASSETS.nckuBanyan, cur.label, NCKU_ORNAMENTS.indexOf(cur), cur.customImg);
+      } else if (cur.type === 'local_video') {
+        canvas.classList.add('hidden');
+        iframe.classList.add('hidden'); iframe.src = '';
+        swapPhoto.classList.add('hidden');
+        swapVideo.classList.add('hidden');
+        if (localVid) {
+          localVid.classList.remove('hidden');
+          if (localVid.getAttribute('src') !== cur.videoSrc) localVid.src = cur.videoSrc;
+          localVid.poster = IMG_ASSETS[cur.bgKey] || '';
+        }
       } else {
         swapPhoto.classList.add('hidden');
         swapVideo.classList.remove('hidden');
@@ -4482,6 +4540,8 @@
       document.getElementById('splash-color-logo').src = IMG_ASSETS.logoColor;
       document.getElementById('splash-strip-hayashi').src = IMG_ASSETS.teamHayashi4cut;
       document.getElementById('splash-strip-moma').src = IMG_ASSETS.teamMoma4cut;
+      const splashVid = document.getElementById('splash-creation-video');
+      if (splashVid) { splashVid.src = IMG_ASSETS.vidCreation; splashVid.play().catch(() => {}); }
       document.getElementById('nav-logo-black').src = IMG_ASSETS.logoBlack;
       document.getElementById('nav-logo-white').src = IMG_ASSETS.logoWhite;
       getMonoLogoImg('black'); getMonoLogoImg('white');
