@@ -1012,11 +1012,11 @@
         <div class="flex items-center gap-2">
           <button id="btn-ncku-back" class="sketch-pill px-3 py-1.5 text-xs sm:text-sm font-semibold">← <span data-i18n="btn_back_map">返回地圖</span></button>
           <div>
-            <h2 class="text-base sm:text-xl font-bold leading-tight">🌳 About Us · 關於我們（成大榕園）</h2>
-            <p class="text-[11px] sm:text-xs text-muted-adaptive">國立成功大學光復校區百年大榕樹 · 掛滿組員在台南各景點的回憶拍立得</p>
+            <h2 class="text-base sm:text-xl font-bold leading-tight" data-i18n="ncku_title">🌳 About Us · 關於我們（成大榕園）</h2>
+            <p class="text-[11px] sm:text-xs text-muted-adaptive" data-i18n="ncku_subtitle">國立成功大學光復校區百年大榕樹 · 掛滿組員在台南各景點的回憶拍立得</p>
           </div>
         </div>
-        <button id="btn-ncku-open-wall" class="sketch-btn-warm px-3 py-1.5 text-xs font-bold">📸 預覽組員各點合照牆</button>
+        <button id="btn-ncku-open-wall" class="sketch-btn-warm px-3 py-1.5 text-xs font-bold" data-i18n="ncku_open_wall">📸 預覽組員各點合照牆</button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
@@ -1039,26 +1039,26 @@
           </div>
 
           <div class="p-2.5 sm:p-3 sketch-surface border-t border-current/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-muted-adaptive">✨ 點擊樹上任何一張「掛飾拍立得」，就能放大看組員合照！</span>
-            <span class="font-mono text-[11px] font-bold text-[#5E7F60]">6 景點拍立得</span>
+            <span class="text-muted-adaptive" data-i18n="ncku_hint">✨ 點擊樹上任何一張「掛飾拍立得」，就能放大看組員合照！</span>
+            <span class="font-mono text-[11px] font-bold text-[#5E7F60]" data-i18n="ncku_count">6 景點拍立得</span>
           </div>
         </div>
 
         <!-- Right (4 cols): Side-by-Side Ornament Inspector + Tomorrow's 1-Click Photo/Video Swap -->
         <div class="md:col-span-4 sketch-card p-4 flex flex-col justify-between gap-3">
           <div id="ncku-inspector" class="space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="ncku-insp-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E6EFE6] text-[#2F4731]">POLAROID ORNAMENT</span>
               <span id="ncku-insp-venue" class="text-[11px] font-mono text-[#5E8CA3]">About Us</span>
             </div>
-            <h3 id="ncku-insp-title" class="text-base font-bold leading-snug">點選榕樹上的吊飾</h3>
+            <h3 id="ncku-insp-title" class="text-base font-bold leading-snug"></h3>
 
             <!-- Dynamic Preview Canvas (Simulated 6-Teammate Polaroid OR Real Photo OR YouTube Embed) -->
-            <div id="ncku-insp-media" class="w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#1E201E]/20 bg-[#FAF5E9] flex items-center justify-center relative cursor-zoom-in group" title="點擊放大檢視照片">
+            <div id="ncku-insp-media" class="w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#1E201E]/20 bg-[#FAF5E9] flex items-center justify-center relative cursor-zoom-in group" data-i18n-title="ncku_zoom_title" title="點擊放大檢視照片">
               <canvas id="ncku-polaroid-canvas" width="480" height="360" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"></canvas>
               <iframe id="ncku-video-iframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
               <video id="ncku-local-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
-              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#1E201E]/80 text-[#FFFDF8] text-[10px] font-semibold backdrop-blur-sm shadow pointer-events-none">🔍 點擊放大</span>
+              <span id="ncku-zoom-hint" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#1E201E]/80 text-[#FFFDF8] text-[10px] font-semibold backdrop-blur-sm shadow pointer-events-none" data-i18n="ncku_zoom">🔍 點擊放大</span>
             </div>
 
             <p id="ncku-insp-desc" class="text-xs text-muted-adaptive leading-relaxed"></p>
@@ -1066,16 +1066,16 @@
 
           <!-- Easy Tomorrow Swap Controls (Upload real group photo OR paste YouTube URL) -->
           <div class="pt-2.5 border-t border-current/10 space-y-2">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-[#B56942]">明天直接替換真實素材 · QUICK SWAP</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-[#B56942]" data-i18n="ncku_quick_swap">明天直接替換真實素材 · QUICK SWAP</div>
             <div id="ncku-swap-photo-box" class="flex gap-1.5">
               <label class="flex-1 sketch-btn-dark py-2 px-3 text-xs font-semibold text-center cursor-pointer">
-                📷 換上真實組員合照
+                <span data-i18n="ncku_replace_photo">📷 換上真實組員合照</span>
                 <input id="input-ncku-photo" type="file" accept="image/*" class="hidden" />
               </label>
             </div>
             <div id="ncku-swap-video-box" class="hidden flex gap-1.5">
-              <input id="input-ncku-video-url" type="text" placeholder="貼上 YouTube 介紹影片連結..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-[#1E201E]/25 bg-white text-[#1E201E] text-xs" />
-              <button id="btn-save-ncku-video" class="sketch-btn-dark px-3 py-1.5 text-xs font-bold shrink-0">套用</button>
+              <input id="input-ncku-video-url" type="text" data-i18n-placeholder="ncku_video_url" placeholder="貼上 YouTube 介紹影片連結..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-[#1E201E]/25 bg-white text-[#1E201E] text-xs" />
+              <button id="btn-save-ncku-video" class="sketch-btn-dark px-3 py-1.5 text-xs font-bold shrink-0" data-i18n="ncku_apply">套用</button>
             </div>
           </div>
         </div>
@@ -1266,19 +1266,19 @@
         <!-- Left (7 cols): Multi-Pose 6-Teammate Simulated Group Photo on Selected Street/Floor Background -->
         <div class="md:col-span-7 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#1E201E]">切換本館背景（街景＆各樓層）</span>
-            <button id="btn-pw-shuffle-poses" class="sketch-pill px-2.5 py-1 text-[11px] font-bold">✨ 換一組小人動作</button>
+            <span class="text-xs font-bold text-[#1E201E]" data-i18n="pw_scene_label">切換本館背景（街景＆各樓層）</span>
+            <button id="btn-pw-shuffle-poses" class="sketch-pill px-2.5 py-1 text-[11px] font-bold" data-i18n="pw_shuffle">✨ 換一組小人動作</button>
           </div>
           <div id="pw-scene-pills" class="flex flex-wrap gap-1.5"></div>
           <div class="rounded-2xl overflow-hidden border-2 border-[#1E201E] bg-[#FAF5E9] shadow-lg relative">
             <canvas id="pw-group-canvas" width="760" height="480" class="w-full h-auto block"></canvas>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-[#585D58]">小人們會以不同動作（比耶、歡呼、愛心、酷炫、跳躍）在各點合照！</span>
-            <div class="flex gap-1.5">
-              <button id="btn-pw-download-group" class="sketch-pill px-3 py-1.5 text-xs font-bold">下載合照 PNG</button>
+            <span class="text-[11px] text-[#585D58]" data-i18n="pw_pose_hint">小人們會以不同動作（比耶、歡呼、愛心、酷炫、跳躍）在各點合照！</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btn-pw-download-group" class="sketch-pill px-3 py-1.5 text-xs font-bold" data-i18n="pw_download">下載合照 PNG</button>
               <label class="sketch-btn-dark px-3 py-1.5 text-xs font-bold cursor-pointer">
-                📷 貼上組員真實照
+                <span data-i18n="pw_upload">📷 貼上組員真實照</span>
                 <input id="input-pw-upload" type="file" accept="image/*" class="hidden" />
               </label>
             </div>
@@ -1287,9 +1287,9 @@
 
         <!-- Right (5 cols): Pinned 4-Cut Strips & Real Team Photos Outside the Photobooth -->
         <div class="md:col-span-5 bg-[#EAE2D2] rounded-2xl border border-[#1E201E]/20 p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#1E201E]">📌 貼在拍貼機外牆的作品</span>
-            <button id="btn-pw-go-booth" class="text-[11px] font-bold text-[#B56942] underline">去拍一張四格 →</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#1E201E]" data-i18n="pw_pinned">📌 貼在拍貼機外牆的作品</span>
+            <button id="btn-pw-go-booth" class="text-[11px] font-bold text-[#B56942] underline" data-i18n="pw_go_booth">去拍一張四格 →</button>
           </div>
           <div id="pw-pinned-grid" class="grid grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
         </div>
@@ -1396,6 +1396,37 @@
         street_arch_story: '建築筆記',
         street_enter_door: '進入場館 Enter',
         photowall_btn_short: '拍貼合照牆',
+        ncku_title: '🌳 About Us · 關於我們（成大榕園）',
+        ncku_subtitle: '國立成功大學光復校區百年大榕樹 · 掛滿組員在台南各景點的回憶拍立得',
+        ncku_open_wall: '📸 預覽組員各點合照牆',
+        ncku_hint: '✨ 點擊樹上任何一張「掛飾拍立得」，就能放大看組員合照！',
+        ncku_count: '6 景點拍立得',
+        ncku_zoom: '🔍 點擊放大',
+        ncku_zoom_title: '點擊放大檢視照片',
+        ncku_quick_swap: '明天直接替換真實素材 · QUICK SWAP',
+        ncku_replace_photo: '📷 換上真實組員合照',
+        ncku_video_url: '貼上 YouTube 介紹影片連結...',
+        ncku_apply: '套用',
+        ncku_photo_badge: '拍立得掛飾',
+        ncku_video_badge: '影片掛飾',
+        ncku_video_placeholder: '影片預留位 · 明天貼上 YouTube 連結即可播放',
+        ncku_photo_updated: '榕樹掛飾照片已更新！',
+        ncku_video_updated: '🎬 已套用介紹影片至成大榕樹吊飾！',
+        pw_title: '拍貼外牆＆組員多動作合照',
+        pw_scene_label: '切換本館背景（街景＆各樓層）',
+        pw_shuffle: '✨ 換一組小人動作',
+        pw_pose_hint: '小人們會以不同動作（比耶、歡呼、愛心、酷炫、跳躍）在各點合照！',
+        pw_download: '下載合照 PNG',
+        pw_upload: '📷 貼上組員真實照',
+        pw_pinned: '📌 貼在拍貼機外牆的作品',
+        pw_go_booth: '去拍一張四格 →',
+        pw_street: '街景',
+        pw_interior: '室內',
+        pw_empty_title: '外牆目前還空空的！',
+        pw_empty_desc: '拍完四格拍貼按「貼到本館拍貼牆」，或點左下「貼上組員真實照」，就會展示在這裡給大家看！',
+        pw_photo_count: '合照',
+        pw_upload_success: '📷 已貼上組員真實合照到本館拍貼外牆！',
+        pw_pin_success: '📌 已將四格拍貼貼到本館拍貼機外牆！',
         street_walk_tip: '走近大門或直接點大門進入室內',
         btn_open_stamp: '蓋本館套色印章',
         btn_open_booth: '本館四格拍貼機',
@@ -1465,6 +1496,37 @@
         street_arch_story: 'Architecture Note',
         street_enter_door: 'Enter Venue',
         photowall_btn_short: 'Photo Wall',
+        ncku_title: '🌳 About Us · NCKU Banyan Garden',
+        ncku_subtitle: 'The century-old banyan tree at National Cheng Kung University’s Kuang-Fu Campus, decorated with Polaroid memories of our journey through Tainan.',
+        ncku_open_wall: '📸 Preview Team Photo Wall',
+        ncku_hint: '✨ Tap any hanging Polaroid to view and enlarge our team photos!',
+        ncku_count: '6 travel memories',
+        ncku_zoom: '🔍 Tap to enlarge',
+        ncku_zoom_title: 'Tap to enlarge the photo',
+        ncku_quick_swap: 'Replace real media tomorrow · Quick Swap',
+        ncku_replace_photo: '📷 Upload a Team Photo',
+        ncku_video_url: 'Paste a YouTube video link...',
+        ncku_apply: 'Apply',
+        ncku_photo_badge: 'Polaroid Ornament',
+        ncku_video_badge: 'Video Ornament',
+        ncku_video_placeholder: 'Video placeholder · Paste a YouTube link to play',
+        ncku_photo_updated: 'Banyan tree photo updated!',
+        ncku_video_updated: '🎬 Video added to the NCKU banyan tree!',
+        pw_title: 'Photo Wall & Team Portraits',
+        pw_scene_label: 'Choose a backdrop (street or floor)',
+        pw_shuffle: '✨ Shuffle Avatar Poses',
+        pw_pose_hint: 'Our avatars pose with peace signs, cheers, hearts, cool looks and jumps at each location!',
+        pw_download: 'Download Group Photo PNG',
+        pw_upload: '📷 Upload a Team Photo',
+        pw_pinned: '📌 Photos on the Booth Wall',
+        pw_go_booth: 'Take a 4-cut photo →',
+        pw_street: 'Street',
+        pw_interior: 'Interior',
+        pw_empty_title: 'The photo wall is empty!',
+        pw_empty_desc: 'Pin a finished 4-cut strip to the venue’s photo wall or upload a real team photo to display it here.',
+        pw_photo_count: 'photos',
+        pw_upload_success: '📷 Team photo added to the venue’s photo wall!',
+        pw_pin_success: '📌 Your 4-cut strip was added to the venue’s photo wall!',
         street_walk_tip: 'Walk toward the entrance or tap the door',
         btn_open_stamp: 'Stamp Postcard Layer',
         btn_open_booth: 'Venue 4-Cut Photobooth',
@@ -4146,6 +4208,12 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.getAttribute('data-i18n'));
       });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.title = t(el.getAttribute('data-i18n-title'));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+      });
       document.getElementById('btn-lang').textContent = state.lang === 'zh' ? 'EN' : '中文';
       const preset = PRESET_CHARACTERS.find(c => c.id === state.selectedPresetId) || PRESET_CHARACTERS[0];
       document.getElementById('stage-speech-text').textContent = L(preset.greeting);
@@ -4155,6 +4223,17 @@
       else if (state.view === 'map') { renderMapView(); }
       else if (state.view === 'street') { renderStreetView(); }
       else if (state.view === 'interior') { renderInteriorView(); }
+      else if (state.view === 'ncku') {
+        document.getElementById('header-context-badge').textContent = L({ zh: 'About Us · 關於我們', en: 'About Us' });
+        renderNCKUBanyanView();
+        if (!document.getElementById('modal-photo-zoom').classList.contains('hidden')) {
+          const cur = NCKU_ORNAMENTS.find(o => o.id === activeNCKUOrnamentId);
+          document.getElementById('zoom-lightbox-caption').textContent = L(cur?.title);
+        }
+      }
+      if (!document.getElementById('modal-photowall').classList.contains('hidden')) {
+        renderPhotoWallModal();
+      }
 
       if (!document.getElementById('modal-passport').classList.contains('hidden')) {
         renderPassportGrid();
@@ -4481,18 +4560,54 @@
     const POSES_POOL = ['peace', 'cheer', 'heart', 'cool', 'jump', 'peace'];
 
     const NCKU_ORNAMENTS = [
-      { id: 'orn_moma', type: 'photo', venueId: 'moma', x: 22, y: 34, label: '01 臺南國美館', title: '臺南國美館 · 組員實拍四格拍貼', desc: '我們全組 6 人在臺南國家美術館拍的黑白四格拍貼實拍照！', bgKey: 'streetMoma', customImg: IMG_ASSETS.teamMoma4cut },
-      { id: 'orn_hayashi', type: 'photo', venueId: 'hayashi', x: 39, y: 26, label: '02 林百貨', title: '林百貨 · 昭和指針電梯組員實拍四格', desc: '我們全組 6 人在林百貨復古底片框拍的四格拍貼實拍照！', bgKey: 'intHayashiRoof', customImg: IMG_ASSETS.teamHayashi4cut },
-      { id: 'orn_visit', type: 'photo', venueId: 'goodideas', x: 60, y: 27, label: '03 參觀台南', title: '參觀台南 · 實地走訪紀錄（標記處是背著臘腸狗書包的 Joel Lim！）', desc: '實地參觀台南創意空間的現場紀錄——右邊背著灰色書包、掛著可愛臘腸狗吊飾的就是 Joel Lim！', bgKey: 'visitTainan', customImg: IMG_ASSETS.visitTainan },
-      { id: 'orn_ideas1', type: 'photo', venueId: 'moma', x: 77, y: 36, label: '04 產出靈感 #1', title: '產出靈感的過程 · KJ 法便利貼分群', desc: '紀錄我們產出靈感的過程：把走訪台南各場館的觀察、美食與展覽亮點一張張寫上便利貼分類整理。', bgKey: 'ideas1', customImg: IMG_ASSETS.ideas1 },
-      { id: 'orn_ideas2', type: 'photo', venueId: 'tnam', x: 32, y: 55, label: '05 產出靈感 #2', title: '產出靈感的過程 · 腦力激盪發想圖', desc: '紀錄我們產出靈感的過程：圍繞著如何讓外籍生愛上當代台南，一步步發想出四色明信片與館內拍貼機！', bgKey: 'ideas2', customImg: IMG_ASSETS.ideas2 },
-      { id: 'orn_know', type: 'local_video', venueId: 'goodideas', x: 67, y: 55, label: '🎬 更認識台南', title: '更認識台南 · 實地導覽短片 (0:06)', desc: '走進台南在地文創與共創空間，聽著導覽一步步更認識當代台南的活力！', bgKey: 'vidKnowTainanPoster', videoSrc: IMG_ASSETS.vidKnowTainan }
+      {
+        id: 'orn_moma', type: 'photo', venueId: 'moma', x: 22, y: 34,
+        label: { zh: '01 臺南國美館', en: '01 MoMA Tainan' },
+        title: { zh: '臺南國美館 · 組員實拍四格拍貼', en: 'MoMA Tainan · Our 4-Cut Team Photos' },
+        desc: { zh: '我們全組 6 人在臺南國家美術館拍的黑白四格拍貼實拍照！', en: 'All six of us posed for these black-and-white photo strips at the National Museum of Modern Art, Tainan!' },
+        bgKey: 'streetMoma', customImg: IMG_ASSETS.teamMoma4cut
+      },
+      {
+        id: 'orn_hayashi', type: 'photo', venueId: 'hayashi', x: 39, y: 26,
+        label: { zh: '02 林百貨', en: '02 Hayashi' },
+        title: { zh: '林百貨 · 昭和指針電梯組員實拍四格', en: 'Hayashi Department Store · Our Shōwa-Era Elevator 4-Cut Photos' },
+        desc: { zh: '我們全組 6 人在林百貨復古底片框拍的四格拍貼實拍照！', en: 'All six teammates captured these four-cut photos in a vintage film frame at Hayashi Department Store!' },
+        bgKey: 'intHayashiRoof', customImg: IMG_ASSETS.teamHayashi4cut
+      },
+      {
+        id: 'orn_visit', type: 'photo', venueId: 'goodideas', x: 60, y: 27,
+        label: { zh: '03 參觀台南', en: '03 Tainan Visit' },
+        title: { zh: '參觀台南 · 實地走訪紀錄（標記處是背著臘腸狗書包的 Joel Lim！）', en: 'Exploring Tainan · Field Visit (Featuring Joel Lim!)' },
+        desc: { zh: '實地參觀台南創意空間的現場紀錄——右邊背著灰色書包、掛著可愛臘腸狗吊飾的就是 Joel Lim！', en: 'A snapshot from our visit to Tainan’s creative spaces. That’s Joel Lim on the right, carrying a grey backpack with an adorable dachshund charm!' },
+        bgKey: 'visitTainan', customImg: IMG_ASSETS.visitTainan
+      },
+      {
+        id: 'orn_ideas1', type: 'photo', venueId: 'moma', x: 77, y: 36,
+        label: { zh: '04 產出靈感 #1', en: '04 Ideas #1' },
+        title: { zh: '產出靈感的過程 · KJ 法便利貼分群', en: 'Our Ideation Process · KJ Method and Sticky Note Clustering' },
+        desc: { zh: '紀錄我們產出靈感的過程：把走訪台南各場館的觀察、美食與展覽亮點一張張寫上便利貼分類整理。', en: 'We recorded our observations, local food discoveries and exhibition highlights from each Tainan venue on sticky notes, then grouped related ideas using the KJ method.' },
+        bgKey: 'ideas1', customImg: IMG_ASSETS.ideas1
+      },
+      {
+        id: 'orn_ideas2', type: 'photo', venueId: 'tnam', x: 32, y: 55,
+        label: { zh: '05 產出靈感 #2', en: '05 Ideas #2' },
+        title: { zh: '產出靈感的過程 · 腦力激盪發想圖', en: 'Our Ideation Process · Brainstorming Map' },
+        desc: { zh: '紀錄我們產出靈感的過程：圍繞著如何讓外籍生愛上當代台南，一步步發想出四色明信片與館內拍貼機！', en: 'Starting with the question of how to help international students fall in love with contemporary Tainan, we developed our four-colour postcard and in-venue photobooth concepts.' },
+        bgKey: 'ideas2', customImg: IMG_ASSETS.ideas2
+      },
+      {
+        id: 'orn_know', type: 'local_video', venueId: 'goodideas', x: 67, y: 55,
+        label: { zh: '🎬 更認識台南', en: '🎬 Meet Tainan' },
+        title: { zh: '更認識台南 · 實地導覽短片 (0:06)', en: 'Getting to Know Tainan · Guided Tour Clip (0:06)' },
+        desc: { zh: '走進台南在地文創與共創空間，聽著導覽一步步更認識當代台南的活力！', en: 'Step inside Tainan’s local cultural and collaborative spaces and discover the energy of contemporary Tainan as we follow our guide!' },
+        bgKey: 'vidKnowTainanPoster', videoSrc: IMG_ASSETS.vidKnowTainan
+      }
     ];
 
     let activeNCKUOrnamentId = 'orn_moma';
     const venuePhotoWalls = {
-      moma: [{ dataUrl: IMG_ASSETS.teamMoma4cut, caption: 'Colours of Tainan · 國美館組員實拍四格' }],
-      hayashi: [{ dataUrl: IMG_ASSETS.teamHayashi4cut, caption: 'Colours of Tainan · 林百貨組員實拍四格' }],
+      moma: [{ dataUrl: IMG_ASSETS.teamMoma4cut, caption: { zh: 'Colours of Tainan · 國美館組員實拍四格', en: 'Colours of Tainan · MoMA Tainan Team 4-Cut Photos' } }],
+      hayashi: [{ dataUrl: IMG_ASSETS.teamHayashi4cut, caption: { zh: 'Colours of Tainan · 林百貨組員實拍四格', en: 'Colours of Tainan · Hayashi Team 4-Cut Photos' } }],
       tnam: [],
       goodideas: []
     };
@@ -4509,7 +4624,10 @@
       });
     }
 
+    const photoDrawRequests = new WeakMap();
     async function drawTeamGroupPhoto(canvas, bgSrc, captionText, poseOffset = 0, customImgData = null) {
+      const request = {};
+      photoDrawRequests.set(canvas, request);
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       ctx.fillStyle = '#FAF5E9';
@@ -4518,6 +4636,7 @@
       // If real uploaded photo exists, render it cleanly (aspect-fit for tall 4-cut strips, cover for landscape!)
       if (customImgData) {
         const realImg = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = customImgData; });
+        if (photoDrawRequests.get(canvas) !== request) return;
         const boxX = 18, boxY = 18, boxW = W - 36, boxH = H - 78;
         ctx.fillStyle = '#EAE2D2';
         ctx.fillRect(boxX, boxY, boxW, boxH);
@@ -4542,6 +4661,7 @@
       } else {
         // Draw real venue street/floor hand-drawn background
         const bgImg = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = bgSrc; });
+        if (photoDrawRequests.get(canvas) !== request) return;
         if (bgImg) {
           ctx.drawImage(bgImg, 18, 18, W - 36, H - 78);
         }
@@ -4559,6 +4679,7 @@
           const facing = idx >= 3 ? -1 : 1;
           return svgToImage(renderChibiSVG(m, facing, pose));
         }));
+        if (photoDrawRequests.get(canvas) !== request) return;
 
         const cw = Math.round(W * 0.165);
         const ch = Math.round(cw * 1.29);
@@ -4583,15 +4704,18 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(18, 18, W - 36, H - 78);
 
+      const footerText = 'Contemporary Tainan · 2026';
+      ctx.font = `italic bold ${Math.round(W * 0.025)}px Georgia, serif`;
+      const footerWidth = ctx.measureText(footerText).width;
       ctx.fillStyle = '#1E201E';
       ctx.font = `bold ${Math.round(W * 0.028)}px "Noto Sans TC", sans-serif`;
       ctx.textAlign = 'left';
-      ctx.fillText(captionText, 24, H - 26);
+      ctx.fillText(captionText, 24, H - 26, W - 60 - footerWidth);
 
       ctx.fillStyle = '#B56942';
       ctx.font = `italic bold ${Math.round(W * 0.025)}px Georgia, serif`;
       ctx.textAlign = 'right';
-      ctx.fillText('Contemporary Tainan · 2026', W - 24, H - 26);
+      ctx.fillText(footerText, W - 24, H - 26);
     }
 
     function toYouTubeEmbedUrl(url) {
@@ -4626,14 +4750,14 @@
                 <img src="${thumbSrc}" class="w-full h-full object-cover" />
                 ${playOverlay}
               </div>
-              <div class="ornament-caption text-[10px] font-bold text-[#1E201E] mt-0.5 text-center">${orn.label}</div>
+              <div class="ornament-caption text-[10px] font-bold text-[#1E201E] mt-0.5 text-center">${L(orn.label)}</div>
             </div>
           `;
         } else {
           btn.innerHTML = `
             <div class="w-0.5 h-3.5 bg-[#F4C95D]"></div>
             <div class="px-2 py-1.5 rounded-full bg-[#B54638] text-[#FFFDF8] border-2 ${isActive ? 'border-[#F4C95D] ring-2 ring-[#F4C95D]' : 'border-[#FFFDF8]'} shadow-lg group-hover:scale-110 transition text-[10px] font-bold whitespace-nowrap">
-              ${orn.label}
+              ${L(orn.label)}
             </div>
           `;
         }
@@ -4646,16 +4770,19 @@
       });
 
       const cur = NCKU_ORNAMENTS.find(o => o.id === activeNCKUOrnamentId) || NCKU_ORNAMENTS[0];
-      document.getElementById('ncku-insp-badge').textContent = cur.type === 'video' ? 'VIDEO ORNAMENT' : 'POLAROID ORNAMENT';
-      document.getElementById('ncku-insp-venue').textContent = cur.label;
-      document.getElementById('ncku-insp-title').textContent = cur.title;
-      document.getElementById('ncku-insp-desc').textContent = cur.desc;
+      document.getElementById('ncku-insp-badge').textContent = t(cur.type === 'photo' ? 'ncku_photo_badge' : 'ncku_video_badge');
+      document.getElementById('ncku-insp-venue').textContent = L(cur.label);
+      document.getElementById('ncku-insp-title').textContent = L(cur.title);
+      document.getElementById('ncku-insp-desc').textContent = L(cur.desc);
+      document.getElementById('ncku-zoom-hint').classList.toggle('hidden', cur.type !== 'photo');
+      document.getElementById('ncku-insp-media').title = cur.type === 'photo' ? t('ncku_zoom_title') : L(cur.title);
 
       const canvas = document.getElementById('ncku-polaroid-canvas');
       const iframe = document.getElementById('ncku-video-iframe');
       const localVid = document.getElementById('ncku-local-video');
       const swapPhoto = document.getElementById('ncku-swap-photo-box');
       const swapVideo = document.getElementById('ncku-swap-video-box');
+      photoDrawRequests.delete(canvas);
 
       if (cur.type === 'photo') {
         canvas.classList.remove('hidden');
@@ -4663,7 +4790,7 @@
         if (localVid) { localVid.pause(); localVid.classList.add('hidden'); }
         swapPhoto.classList.remove('hidden');
         swapVideo.classList.add('hidden');
-        drawTeamGroupPhoto(canvas, IMG_ASSETS[cur.bgKey] || IMG_ASSETS.nckuBanyan, cur.label, NCKU_ORNAMENTS.indexOf(cur), cur.customImg);
+        drawTeamGroupPhoto(canvas, IMG_ASSETS[cur.bgKey] || IMG_ASSETS.nckuBanyan, L(cur.label), NCKU_ORNAMENTS.indexOf(cur), cur.customImg);
       } else if (cur.type === 'local_video') {
         canvas.classList.add('hidden');
         iframe.classList.add('hidden'); iframe.src = '';
@@ -4695,7 +4822,7 @@
           ctx.fillText('▶', canvas.width / 2, canvas.height / 2 - 8);
           ctx.fillStyle = '#FFFDF8';
           ctx.font = 'bold 15px "Noto Sans TC", sans-serif';
-          ctx.fillText('影片預留位 · 明天貼上 YouTube 連結即可播放', canvas.width / 2, canvas.height / 2 + 28);
+          ctx.fillText(t('ncku_video_placeholder'), canvas.width / 2, canvas.height / 2 + 28, canvas.width - 32);
         }
       }
     }
@@ -4709,12 +4836,12 @@
 
     function renderPhotoWallModal() {
       const v = VENUES.find(x => x.id === pwState.venueId) || VENUES[0];
-      document.getElementById('pw-modal-title').textContent = `${L(v.shortName)} · 拍貼外牆＆組員多動作合照`;
+      document.getElementById('pw-modal-title').textContent = `${L(v.shortName)} · ${t('pw_title')}`;
 
       // Build scene pills: Street + Every Floor!
       const scenes = [
-        { key: 'street', label: `${L(v.shortName)} 街景`, img: v.streetImg },
-        ...v.floors.map((fl, idx) => ({ key: idx, label: `${fl.id} 室內`, img: fl.interiorImg }))
+        { key: 'street', label: `${L(v.shortName)} ${t('pw_street')}`, img: v.streetImg },
+        ...v.floors.map((fl, idx) => ({ key: idx, label: `${fl.id} ${t('pw_interior')}`, img: fl.interiorImg }))
       ];
       const pillsWrap = document.getElementById('pw-scene-pills');
       pillsWrap.innerHTML = '';
@@ -4745,8 +4872,8 @@
         grid.innerHTML = `
           <div class="col-span-2 p-4 rounded-xl bg-[#FFFDF8]/85 border border-dashed border-[#1E201E]/30 text-center space-y-1.5">
             <div class="text-lg">📸</div>
-            <div class="text-xs font-bold text-[#1E201E]">外牆目前還空空的！</div>
-            <div class="text-[11px] text-[#585D58]">拍完四格拍貼按「貼到本館拍貼牆」，或點左下「貼上組員真實照」，就會展示在這裡給大家看！</div>
+            <div class="text-xs font-bold text-[#1E201E]">${t('pw_empty_title')}</div>
+            <div class="text-[11px] text-[#585D58]">${t('pw_empty_desc')}</div>
           </div>
         `;
       } else {
@@ -4755,13 +4882,14 @@
           card.className = 'p-1.5 bg-[#FFFDF8] rounded-xl border border-[#1E201E]/25 shadow-sm flex flex-col gap-1';
           card.innerHTML = `
             <img src="${item.dataUrl}" class="w-full h-36 object-contain rounded bg-[#F5EFE2]" />
-            <div class="text-[11px] font-bold text-[#1E201E] text-center">${item.caption}</div>
+            <div class="text-[11px] font-bold text-[#1E201E] text-center"></div>
           `;
+          card.lastElementChild.textContent = L(item.caption);
           grid.appendChild(card);
         });
       }
       const badge = document.getElementById('prop-wall-count');
-      if (badge) badge.textContent = pinned.length > 0 ? `${pinned.length + 6} 張合照` : '6+ 合照';
+      if (badge) badge.textContent = `${pinned.length > 0 ? pinned.length + 6 : '6+'} ${t('pw_photo_count')}`;
     }
 
     function init() {
@@ -4999,10 +5127,10 @@
         const dataUrl = document.getElementById('pb-strip-canvas').toDataURL('image/png');
         venuePhotoWalls[v.id].unshift({
           dataUrl,
-          caption: `${mp.myName} · ${L(v.shortName)} 四格拍貼`
+          caption: { zh: `${mp.myName} · ${v.shortName.zh} 四格拍貼`, en: `${mp.myName} · ${v.shortName.en} 4-Cut Photos` }
         });
         playChime();
-        showToast(`📌 已將四格拍貼貼到「${L(v.shortName)}」拍貼機外牆！`);
+        showToast(t('pw_pin_success'));
         closePhotoboothModal();
         openPhotoWallModal(v.id, state.interiorFloorIdx);
       });
@@ -5038,11 +5166,11 @@
         reader.onload = () => {
           venuePhotoWalls[pwState.venueId].unshift({
             dataUrl: reader.result,
-            caption: `About Us · 組員真實合照`
+            caption: { zh: 'About Us · 組員真實合照', en: 'About Us · Team Photo' }
           });
           playChime();
           renderPhotoWallModal();
-          showToast('📷 已貼上組員真實合照到本館拍貼外牆！');
+          showToast(t('pw_upload_success'));
         };
         reader.readAsDataURL(file);
         e.target.value = '';
@@ -5061,7 +5189,7 @@
         const cur = NCKU_ORNAMENTS.find(o => o.id === activeNCKUOrnamentId);
         if (!cur || cur.type !== 'photo') return;
         const src = cur.customImg || document.getElementById('ncku-polaroid-canvas').toDataURL('image/png');
-        openPhotoZoom(src, cur.title);
+        openPhotoZoom(src, L(cur.title));
       });
       document.getElementById('modal-photo-zoom').addEventListener('click', (e) => {
         if (e.target.id === 'modal-photo-zoom' || e.target.id === 'btn-close-photo-zoom') {
@@ -5082,7 +5210,7 @@
             cur.customImg = reader.result;
             playChime();
             renderNCKUBanyanView();
-            showToast(`✨ 已更新「${cur.label}」榕樹掛飾照片！`);
+            showToast(`✨ ${L(cur.label)} · ${t('ncku_photo_updated')}`);
           }
         };
         reader.readAsDataURL(file);
@@ -5095,7 +5223,7 @@
           cur.videoUrl = val;
           playChime();
           renderNCKUBanyanView();
-          showToast('🎬 已套用介紹影片至成大榕樹吊飾！');
+          showToast(t('ncku_video_updated'));
         }
       });
 
